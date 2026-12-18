@@ -1,0 +1,19 @@
+{
+  "name": "sheetmap",
+  "version": "0.1.0",
+  "description": "Harness for measuring how well AI maps pump datasheets and data formats to the HI-EDE dictionary (ASME IDETC 2027).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freezer333/sheetmap.git"
+  },
+  "author": "Scott Frees",
+  "license": "UNLICENSED"
+}

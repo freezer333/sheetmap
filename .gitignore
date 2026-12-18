@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Run output
+results/*
+!results/.gitkeep
+
+# Private data (HI / A.1-derived content stays out of the repo)
+data/*
+!data/.gitkeep
+!data/dictionary/
+data/dictionary/*
+!data/dictionary/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.log
