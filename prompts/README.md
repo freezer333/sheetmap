@@ -57,9 +57,9 @@ Why this form: it is the smallest JSON that carries the answer, so small open-we
 5. Keys that are not sheet line IDs are ignored and counted.
 6. If a key appears twice, the first value counts.
 
-## Open questions for C0
+## C0 decisions (Scott, 2026-12-18)
 
-1. **Dictionary order.** HI order groups concepts by heading, and headings are what C1 adds. Proposal: list C0 concepts sorted by name, so order leaks no grouping.
-2. **Concept IDs.** If HI IDs encode the heading, they leak it too. Proposal: the harness assigns opaque IDs (`C0001`…) after sorting, and the scorer maps them back.
-3. **Duplicate names.** Some concepts may share a name and differ only by heading. At C0 the model cannot tell them apart. Proposal: keep them as they are and report this as a C0 limit.
-4. **Missing lines.** Small models may skip lines on a long sheet. Proposal: no retry; a skipped line counts as wrong.
+1. **Dictionary order.** The harness lists C0 concepts sorted by name. HI order groups concepts by heading, and headings belong to C1.
+2. **Concept IDs.** The harness assigns opaque IDs (`C0001`…) after sorting, so IDs leak no heading. The scorer maps them back.
+3. **Duplicate names.** Concepts that share a name stay as they are. The paper reports this as a C0 limit.
+4. **Skipped lines.** No retry. A skipped line counts as wrong.
