@@ -1,0 +1,30 @@
+{
+  "name": "e1-pilot",
+  "description": "First run: API 610 sheet vs A.1 key, single tier, C0-C2, one run per cell.",
+  "adapter": "openrouter",
+  "tier": "single",
+  "dictionary": "data/dictionary/hi-ede-dictionary.json",
+  "sheets": [
+    { "type": "api610", "path": "data/keys/api610-key.json" }
+  ],
+  "levels": ["C0", "C1", "C2"],
+  "models": [
+    "deepseek/deepseek-v4.1-flash-1214",
+    "openai/gpt-6.3-astra",
+    "anthropic/claude-haiku-5.5"
+  ],
+  "runs": 1,
+  "maxCostUsd": 10,
+  "prompts": {
+    "system": {
+      "C0": "read-single-c0.system.md",
+      "C1": "read-single-c1.system.md",
+      "C2": "read-single-c2.system.md"
+    },
+    "user": "read-single.user.md"
+  },
+  "params": {
+    "jsonMode": true,
+    "maxTokens": 64000
+  }
+}
