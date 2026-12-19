@@ -9,6 +9,8 @@ Each file is one message template. The harness fills `{{slot}}` values and sends
 | File | Role | Used by |
 |------|------|---------|
 | `read-single-c0.system.md` | system | C0, single tier |
+| `read-single-c1.system.md` | system | C1, single tier |
+| `read-single-c2.system.md` | system | C2, single tier |
 | `read-single.user.md` | user | every single-tier run |
 
 The dictionary sits in the system message and the sheet in the user message. The system message stays the same across sheets, so providers can cache it.
@@ -19,6 +21,14 @@ The dictionary sits in the system message and the sheet in the user message. The
 |------|-------------|
 | `{{dictionary_name}}` | Display name of the dictionary, such as `HI-EDE`. Keeps the prompt usable for a second dictionary (E7). |
 | `{{dictionary}}` | One concept per line: `ID: name`. At C0 this is names only: no headings, definitions or cfiXML. |
+
+What `{{dictionary}}` holds at each level:
+
+- **C0:** `ID: name`, sorted by name.
+- **C1:** concepts grouped under `### heading` lines, in HI heading order, sorted by name inside each heading.
+- **C2:** C1, plus an indented `Definition:` line under each concept that has one.
+
+The same concept keeps the same opaque ID at every level, so runs at different levels can be compared line by line.
 | `{{sheet}}` | The whole input sheet, with its sections and layout. Every line to be mapped carries a tag such as `[L017]`. Section headings and blank rows carry no tag. |
 
 The examples below are invented and use a valve, not a pump, so that no dictionary content appears in this public repo.
