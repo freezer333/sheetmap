@@ -18,7 +18,7 @@ npm run run -- experiments/e1-pilot.json --models openai/gpt-6.3-astra,qwen/qwen
 | `adapter` | Model adapter. `openrouter` for now; Jev comes later with the same return shape. |
 | `tier` | `single` only, for now. |
 | `dictionary` | Path to the dictionary JSON in `data/`. |
-| `sheets` | Input sheets: `type` picks the reader, `path` the file in `data/`. |
+| `sheets` | Input sheets: `type` picks the reader, `path` the file in `data/`. Optional `values` is a filled-values file in `data/` (`{ "lines": { "<apiId>": { "value", "unit" } } }`); without it the sheet's values are blank. Choice lines tick the chosen box (☒) and leave the others ☐. |
 | `levels` | Context levels to run (`C0`, `C1`, `C2`). |
 | `models` | Any OpenRouter model IDs. |
 | `runs` | Calls per model and level. |

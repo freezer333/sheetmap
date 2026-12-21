@@ -59,7 +59,7 @@ export async function main(argv = process.argv.slice(2)) {
   const summary = [];
 
   for (const sheetSpec of exp.sheets) {
-    const sheet = await sheetLoaders[sheetSpec.type](resolve(ROOT, sheetSpec.path));
+    const sheet = await sheetLoaders[sheetSpec.type](resolve(ROOT, sheetSpec.path), sheetSpec.values && resolve(ROOT, sheetSpec.values));
     const sheetText = renderSheet(sheet);
     const lineIds = sheet.lines.map((l) => l.lineId);
     const lineToApi = Object.fromEntries(sheet.lines.map((l) => [l.lineId, l.apiId]));
